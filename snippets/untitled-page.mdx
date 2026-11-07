@@ -1,0 +1,242 @@
+## 1. Manajemen Kurikulum, Mata Kuliah & OBE (eAkademik)
+
+<AccordionGroup>
+  <Accordion title="Mengapa saat membuat kelas kuliah, detail kelasnya kosong atau mata kuliah tidak muncul?">
+    **Penyebab:** Hak akses program studi pada akun pengguna belum disetel, atau kurikulum/mata kuliah belum diaktifkan pada semester berjalan.
+
+    **Solusi:**
+
+    1. Pastikan hak akses prodi sudah diatur melalui akun root (`akdroot`).
+    2. Periksa kembali struktur kurikulum dan pastikan mata kuliah terdaftar aktif pada paket semester yang dipilih.
+  </Accordion>
+
+  <Accordion title="Bagaimana cara menyalin mata kuliah dari kurikulum lama ke kurikulum baru?">
+    **Solusi:**
+
+    1. Akses menu **Kurikulum** > **Matakuliah** > **Salin Matakuliah**.
+    2. Pilih **Kurikulum Asal** (misal: Kurikulum 2017) dan **Kurikulum Tujuan** (misal: Kurikulum 2025).
+    3. Berikan tanda centang pada mata kuliah yang ingin disalin.
+    4. Klik tombol **Salin**.
+
+    <Note>
+      Pastikan di kurikulum tujuan belum ada kode mata kuliah yang sama dengan mata kuliah yang ingin disalin.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Kenapa pilihan CPL Prodi tidak muncul saat menambahkan Kurikulum OBE?">
+    **Penyebab:** Fitur atau modul OBE belum diaktifkan atau belum diberikan hak akses oleh superuser.
+
+    **Solusi:** Hubungi penanggung jawab akun superuser/administrator kampus untuk membukakan izin akses modul OBE pada akun Anda.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 2. Jadwal Kuliah & Rencana Tatap Muka (eAkademik & ePortal)
+
+<AccordionGroup>
+  <Accordion title="Mengapa jadwal kuliah tidak muncul di portal mahasiswa atau dosen?">
+    **Penyebab:** Kelas kuliah sudah dibuat, tetapi pada submenu jadwal kelas belum ditentukan hari, jam, atau ruang kuliah.
+
+    **Solusi:** Masuk ke menu **Jadwal** > **Kelas Kuliah** > pilih kelas terkait > buka submenu **Jadwal Kelas**, lalu lengkapi alokasi hari, jam, dan ruangan.
+  </Accordion>
+
+  <Accordion title="Apakah pembuatan rencana tatap muka perkuliahan bisa dilakukan secara massal?">
+    **Solusi:** Pembuatan rencana tatap muka tetap diproses per kelas, namun penambahan tanggal dan pertemuan dapat digenerate secara massal menggunakan fungsi otomatis di jadwal tatap muka.
+  </Accordion>
+
+  <Accordion title="Bagaimana cara mengubah kurikulum pada kelas yang sudah ada rencana tatap mukanya?">
+    **Solusi:**
+
+    1. Buka menu **Jadwal** > **Kelas** > **Tampilkan Kelas**.
+    2. Klik tombol **Ubah** (ikon pensil) pada kolom aksi.
+    3. Klik **Ubah** pada bagian Matakuliah, lalu pilih Kurikulum dan Matakuliah yang benar.
+    4. Klik **Simpan**.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 3. Sinkronisasi, Tarik Data & Reset Tabel PDDIKTI (eFeeder & Neofeeder)
+
+<AccordionGroup>
+  <Accordion title="Pilihan semester tidak muncul saat melakukan penarikan data AKM/KRS di eFeeder, apa solusinya?">
+    **Penyebab:** Cache tabel penampung semester belum tersinkronisasi dengan Neofeeder lokal.
+
+    **Solusi:** Masuk ke modul konfigurasi eFeeder, lakukan **Reset Tabel Semester**, kemudian ulangi proses crawl/tarik data.
+  </Accordion>
+
+  <Accordion title="Mengapa data penarikan nilai transfer / RPL kosong saat dicrawl?">
+    **Penyebab:** Metadata mahasiswa belum ter-update atau status masuk mahasiswa belum disetel sebagai mahasiswa pindahan/transfer di eAkademik.
+
+    **Solusi:** Lakukan **Reset Tabel Mahasiswa** dan **Reset Tabel Mahasiswa PT**, kemudian jalankan proses sinkronisasi ulang.
+  </Accordion>
+
+  <Accordion title="Terdapat mata kuliah/kelas ganda (duplikat) di Neofeeder, bagaimana cara membersihkannya?">
+    **Solusi:**
+
+    1. Hapus kelas yang duplikat langsung pada aplikasi Neofeeder.
+    2. Pada eFeeder, lakukan reset tabel kelas kuliah dan reset tabel nilai dengan filter semester terkait.
+    3. Lakukan proses crawl dan sinkronisasi kembali (`insert/update`).
+  </Accordion>
+
+  <Accordion title="Mengapa proses create tabel penampung eFeeder memakan waktu lama?">
+    **Penyebab:** Volume data transaksi di basis data Neofeeder cukup besar sehingga proses kalkulasi membutuhkan waktu lebih lama.
+
+    **Solusi:** Pastikan koneksi jaringan server stabil dan biarkan proses berjalan hingga tuntas tanpa membatalkan proses di tengah jalan.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 4. Pengelolaan Nilai & Nilai Transfer (eAkademik & eFeeder)
+
+<AccordionGroup>
+  <Accordion title="Saat input angka di kolom Nilai Harian/UAS, kenapa Nilai Huruf tidak otomatis tampil?">
+    **Penyebab:** Formula konversi nilai pada form web membutuhkan trigger perpindahan fokus input (_event blur_).
+
+    **Solusi:** Setelah memasukkan angka nilai, tekan tombol **Tab** pada keyboard atau klik area di luar form input agar nilai huruf terhitung otomatis.
+  </Accordion>
+
+  <Accordion title="Bagaimana alur penginputan nilai transfer untuk mahasiswa pindahan/RPL?">
+    **Solusi:**
+
+    1. Masuk ke menu **Nilai Transfer**.
+    2. Masukkan nilai huruf sesuai dengan transkrip perguruan tinggi asal.
+    3. Setelah selesai, proses mahasiswa dapat dilanjutkan ke registrasi dan pengisian KRS seperti mahasiswa reguler.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 5. Virtual Account & Integrasi Pembayaran (ePembayaran V.3)
+
+<AccordionGroup>
+  <Accordion title="Mengapa mahasiswa mengalami kendala 'Gagal Bayar' atau status VA tidak aktif?">
+    **Penyebab:**
+
+    - Batas waktu pembayaran (_expired date_) tagihan VA telah terlewat.
+    - Mahasiswa telah menyelesaikan pembayaran melalui saluran pembayaran lain (misal: pembayaran via transfer bank sudah terverifikasi).
+
+    **Solusi:** Periksa riwayat pembayaran pada menu **ePembayaran** > **Riwayat Transaksi**. Jika masa aktif tagihan habis dan belum terbayar, lakukan penyesuaian tanggal jatuh tempo atau generate ulang tagihan.
+  </Accordion>
+
+  <Accordion title="Nominal cicilan tagihan bulanan tidak sesuai dengan setting awal (misal nilai perkalian melonjak)?">
+    **Penyebab:** Kesalahan penulisan format pemisah desimal atau tanda baca titik/koma saat input setting termin cicilan.
+
+    **Solusi:** Batalkan tagihan yang belum dibayar, atur ulang nominal cicilan tanpa tanda baca ribuan manual, lalu terbitkan ulang tagihannya.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 6. Pendaftaran, Import Data & Status Mahasiswa Baru (eRegistrasi & eAdmisi)
+
+<AccordionGroup>
+  <Accordion title="Mengapa proses import data mahasiswa baru via file Excel selalu gagal?">
+    **Penyebab:** Format kolom Tanggal Lahir pada file Excel bertipe `Date` bawaan Excel atau terdapat spasi ekstra di dalam sel.
+
+    **Solusi:** Ubah format kolom Tanggal Lahir menjadi format **Text** (`YYYY-MM-DD` atau `DD-MM-YYYY` sesuai template) sebelum diunggah kembali ke sistem.
+  </Accordion>
+
+  <Accordion title="Data pendaftar sudah lengkap, kenapa tidak masuk ke data mahasiswa baru di eAkademik?">
+    **Penyebab:** Calon mahasiswa belum diproses pada tahap kelulusan seleksi/penerimaan.
+
+    **Solusi:** Buka menu **Admisi** > **Kelulusan / Penerimaan**, lakukan verifikasi berkas pendaftar, lalu klik tombol **Proses Penerimaan**.
+  </Accordion>
+
+  <Accordion title="Kapan Nomor Pokok Mahasiswa (NPM/NIM) dapat digenerate atau ditarik?">
+    **Solusi:** NPM/NIM hanya dapat digenerate apabila status pembayaran pendaftar telah tervalidasi menjadi **Sudah Bayar (B)** pada sistem.
+  </Accordion>
+
+  <Accordion title="Bagaimana cara mengubah pilihan program studi pendaftar yang salah input?">
+    **Solusi:** Masuk ke menu **Admisi** > **Pendaftar** > cari data calon mahasiswa > klik tombol **Ubah**, lalu sesuaikan program studi yang dituju.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 7. Pengisian & Cetak KRS / Kartu Ujian (ePortal Akademik)
+
+<AccordionGroup>
+  <Accordion title="Muncul peringatan: 'Mahasiswa belum melakukan registrasi/bayar' padahal sudah membayar?">
+    **Penyebab:** Status lunas pada modul ePembayaran belum terintegrasi atau tersinkronisasi ke modul eAkademik.
+
+    **Solusi:** Masuk ke modul integrasi pembayaran, lalu lakukan pemutakhiran / centang integrasi pembayaran ke eAkademik untuk mahasiswa terkait.
+  </Accordion>
+
+  <Accordion title="Tombol Cetak KRS atau Kartu Ujian tidak muncul di portal mahasiswa?">
+    **Penyebab:**
+
+    - Mahasiswa masih memiliki kewajiban administrasi / tagihan yang belum lunas.
+    - Periode jadwal cetak kartu di eAkademik belum dibuka atau sudah melewati tenggat waktu.
+
+    **Solusi:** Pastikan status pembayaran mahasiswa sudah tervalidasi dan periksa pengaturan masa aktif cetak kartu di menu pengaturan jadwal akademik.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 8. Otentikasi, Hak Akses & Akun Pengguna (eAkademik & ePortal)
+
+<AccordionGroup>
+  <Accordion title="Akun dibuat di eRegistrasi, kenapa tidak bisa digunakan untuk login di eAkademik?">
+    **Penyebab:** Tabel otentikasi eRegistrasi terpisah dengan eAkademik.
+
+    **Solusi:** Untuk pembuatan akun operator/staf akademik, akun harus didaftarkan langsung pada menu **Manajemen Pengguna** di **Backoffice eAkademik** menggunakan akun administrator (`root`).
+  </Accordion>
+
+  <Accordion title="Dosen atau mahasiswa tidak dapat login ke Portal Akademik (muncul pesan password salah/blank)?">
+    **Solusi:**
+
+    1. Arahkan pengguna untuk membersihkan cache browser (_Clear Cache_) atau mencoba login lewat mode _Incognito_.
+    2. Jika masih berkendala, lakukan **Reset Password** pengguna melalui menu Administrasi Pengguna di Backoffice.
+  </Accordion>
+
+  <Accordion title="Pendaftar tidak dapat memilih Kota/Kabupaten pada form online eAdmisi?">
+    **Solusi:** Muat ulang halaman browser atau pastikan calon mahasiswa menggunakan peramban modern (seperti Google Chrome versi terbaru) pada laptop/PC untuk menghindari kegagalan script dropdown wilayah.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 9. Status Mahasiswa: Kelulusan, Yudisium & Drop Out (eAkademik)
+
+<AccordionGroup>
+  <Accordion title="Bagaimana cara mencatat mahasiswa Drop Out (DO) yang datanya tidak muncul saat pencarian?">
+    **Penyebab:** Mahasiswa berstatus non-aktif pada semester berjalan sehingga tidak terfilter secara otomatis.
+
+    **Solusi:**
+
+    1. Aktifkan kembali status semester mahasiswa yang bersangkutan.
+    2. Masuk ke menu **Kemahasiswaan** > **Mahasiswa Drop Out**.
+    3. Pilih filter semester dan program studi, lalu klik **Tambah**.
+    4. Cari dan pilih mahasiswa, lengkapi tanggal DO dan nomor SK, kemudian klik **Proses**.
+  </Accordion>
+
+  <Accordion title="Bagaimana cara mengunci mahasiswa yang sudah lulus yudisium agar tidak terbaca aktif di perkuliahan?">
+    **Solusi:** Lakukan pemrosesan kelulusan melalui menu **Kemahasiswaan / Alumni** > **Kelulusan / Yudisium**, lalu terbitkan SK Yudisium agar status akademik mahasiswa berubah menjadi **Lulus**.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 10. Cetak Dokumen & Kendala Teknis Jaringan (eSPMI, ePustaka, eRiset)
+
+<AccordionGroup>
+  <Accordion title="Muncul kendala 'HTTP Error 525 (SSL Handshake Failed)' pada eSPMI, bagaimana solusinya?">
+    **Penyebab:** Ketidakcocokan sertifikat SSL/TLS antara server web lokal kampus dengan proxy Cloudflare.
+
+    **Solusi:** Tim IT kampus perlu memeriksa menu **SSL/TLS Settings** pada dashboard Cloudflare dan menyesuaikan modenya (misal: ubah ke _Full_ atau _Full (Strict)_ sesuai konfigurasi sertifikat server origin).
+  </Accordion>
+
+  <Accordion title="Detail koleksi buku di OPAC (ePustaka) tidak sesuai dengan judul buku yang tampil?">
+    **Penyebab:** Terdapat anomali penautan data eksemplar/barcode pada master katalog perpustakaan.
+
+    **Solusi:** Lakukan re-indeks master katalog perpustakaan atau laporkan ID barcode buku terkait ke tim teknis untuk pembersihan data duplikat.
+  </Accordion>
+
+  <Accordion title="Pengaturan Pejabat Pengesah / Tanda Tangan tidak muncul pada dokumen cetak rekap?">
+    **Solusi:** Masuk ke menu **Setting** > **Pejabat Pengesah**, pastikan jabatan penandatangan (Ketua/Dekan/Kaprodi), NIP/NIDN, dan masa aktif penugasan pejabat sudah terisi lengkap untuk format cetak terkait.
+  </Accordion>
+</AccordionGroup>
